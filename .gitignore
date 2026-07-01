@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# generated from course.md (course.md is the single source of truth)
+src/content/docs/
+src/generated/
+
+# deploy
+.vercel/
+
+# local tooling / os
+.claude/
+.DS_Store
+*.log
+npm-debug.log*
