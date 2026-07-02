@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <rect width="1200" height="630" fill="#171314"/>
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200"/>
+    <path d="M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630"/>
+  </g>
+  <ellipse cx="600" cy="120" rx="520" ry="260" fill="#C55A33" fill-opacity="0.14"/>
+  <text x="90" y="150" fill="#A69E97" font-size="24" letter-spacing="4">ML-ИНЖЕНЕРИЯ · 72 НЕДЕЛИ · С НУЛЯ ДО НАЙМА</text>
+  <text x="86" y="320" fill="#F5F4EF" font-size="128" font-weight="700">ML-инженер</text>
+  <text x="86" y="450" fill="#E07A4D" font-size="128" font-weight="700">с нуля</text>
+  <path d="M92 478 C 150 466, 210 466, 270 476 S 380 496, 440 478" fill="none" stroke="#C55A33" stroke-width="6" stroke-linecap="round"/>
+  <text x="90" y="560" fill="#A69E97" font-size="26">12 модулей · 72 недели · 5 проектов в портфолио</text>
+</svg>
