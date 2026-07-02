@@ -1,0 +1,21 @@
+---
+// Индикатор прогресса по диапазону недель. Значения считает и обновляет
+// клиентский рантайм public/progress.js (по data-progress-start/end).
+interface Props {
+  range: [number, number];
+  label: string;
+}
+const { range, label } = Astro.props;
+const [start, end] = range;
+const total = end - start + 1;
+---
+
+<div class="ml-progress" data-progress-start={start} data-progress-end={end}>
+  <div class="ml-progress__head">
+    <span class="ml-progress__label">{label}</span>
+    <span class="ml-progress__count">0&nbsp;/&nbsp;{total}</span>
+  </div>
+  <div class="ml-progress__track">
+    <div class="ml-progress__fill" style="width: 0%"></div>
+  </div>
+</div>

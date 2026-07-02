@@ -1,0 +1,86 @@
+/* Минимальные стили для прогресс-трекинга. Всё через переменные темы Starlight,
+   чтобы корректно работало и в тёмной, и в светлой теме. */
+
+/* --- Индикатор прогресса --- */
+.ml-progress {
+  margin: 1rem 0 1.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background: var(--sl-color-gray-6);
+}
+
+.ml-progress__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ml-progress__label {
+  font-weight: 600;
+}
+
+.ml-progress__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  white-space: nowrap;
+}
+
+.ml-progress__track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--sl-color-gray-5);
+  overflow: hidden;
+}
+
+.ml-progress__fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--sl-color-accent);
+  transition: width 0.25s ease;
+}
+
+.ml-progress[data-complete='true'] .ml-progress__fill {
+  background: var(--sl-color-accent-high);
+}
+
+/* --- Чекпоинт --- */
+.ml-checkpoint {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-left: 3px solid var(--sl-color-accent);
+  border-radius: 0.4rem;
+  background: var(--sl-color-gray-6);
+  cursor: pointer;
+}
+
+.ml-checkpoint__box {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--sl-color-accent);
+  cursor: pointer;
+}
+
+.ml-checkpoint__body {
+  line-height: 1.5;
+}
+
+/* Отмеченный чекпоинт слегка приглушаем. */
+.ml-checkpoint:has(.ml-checkpoint__box:checked) {
+  background: var(--sl-color-accent-low);
+  border-left-color: var(--sl-color-accent-high);
+}
+
+.ml-checkpoint:has(.ml-checkpoint__box:checked) .ml-checkpoint__body {
+  opacity: 0.72;
+}

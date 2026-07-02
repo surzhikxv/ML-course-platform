@@ -17,3 +17,6 @@ src/generated/
 .DS_Store
 *.log
 npm-debug.log*
+.Rhistory
+.RData
+.Rproj.user/

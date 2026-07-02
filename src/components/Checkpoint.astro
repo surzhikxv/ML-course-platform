@@ -1,0 +1,14 @@
+---
+// Интерактивный чекпоинт недели. Состояние хранит клиентский рантайм
+// public/progress.js по атрибуту data-checkpoint (номер недели — уникальный id).
+interface Props {
+  week: number;
+}
+const { week } = Astro.props;
+const id = `cp-w${week}`;
+---
+
+<label class="ml-checkpoint">
+  <input type="checkbox" id={id} class="ml-checkpoint__box" data-checkpoint={week} />
+  <span class="ml-checkpoint__body"><slot /></span>
+</label>
