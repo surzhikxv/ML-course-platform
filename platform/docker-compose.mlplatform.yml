@@ -1,0 +1,32 @@
+# Прод-стек ML-платформы. Изолирован от dialog-platform: свой проект,
+# своя сеть, свой Postgres. Веб слушает только на 127.0.0.1:3001 (наружу — nginx).
+name: mlplatform
+
+services:
+  db:
+    image: public.ecr.aws/docker/library/postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ml
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: mlcourse
+    volumes:
+      - mlplatform_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ml -d mlcourse']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:3001:3000'
+
+volumes:
+  mlplatform_pgdata:

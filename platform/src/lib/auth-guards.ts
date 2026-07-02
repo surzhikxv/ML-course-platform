@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { auth } from './auth'
 
+// basePath приложения фреймворк добавляет к пути редиректа сам — чистые пути.
 /** Требует авторизованного пользователя; иначе → /login. */
 export async function requireUser() {
   const session = await auth()

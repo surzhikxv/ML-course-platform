@@ -5,6 +5,11 @@ import type { NextAuthConfig } from 'next-auth'
  * расширяется в auth.ts Credentials-провайдером.
  */
 export const authConfig = {
+  // За обратным прокси (nginx на thedialog.ru) доверяем Host-заголовку.
+  // Внешний базовый URL (с сабпутём) задаётся через env AUTH_URL; Next снимает
+  // app-basePath до хендлера, поэтому здесь basePath остаётся дефолтным /api/auth.
+  trustHost: true,
+  basePath: process.env.AUTH_BASE_PATH || `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/auth`,
   pages: { signIn: '/login' },
   session: { strategy: 'jwt' },
   callbacks: {
