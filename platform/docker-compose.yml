@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ml
+      POSTGRES_PASSWORD: ml
+      POSTGRES_DB: mlcourse
+    ports:
+      - '5433:5432'
+    volumes:
+      - ml_pgdata:/var/lib/postgresql/data
+volumes:
+  ml_pgdata:

@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+model User {
+  id           String                 @id @default(cuid())
+  email        String                 @unique
+  passwordHash String
+  name         String
+  role         Role                   @default(STUDENT)
+  isActive     Boolean                @default(true)
+  createdAt    DateTime               @default(now())
+  completions  CheckpointCompletion[]
+}
+
+model Module {
+  id        String   @id @default(cuid())
+  order     Int      @unique
+  slug      String   @unique
+  title     String
+  weeks     String
+  goal      String
+  artifact  String
+  intro     String?
+  aiNote    String?
+  updatedAt DateTime @updatedAt
+  topics    Topic[]
+}
+
+model Topic {
+  id             String                 @id @default(cuid())
+  moduleId       String
+  module         Module                 @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  order          Int
+  slug           String                 @unique
+  title          String
+  weeks          String
+  theme          String
+  resources      Json
+  practice       String
+  checkpointText String
+  updatedAt      DateTime               @updatedAt
+  completions    CheckpointCompletion[]
+
+  @@unique([moduleId, order])
+  @@index([order])
+}
+
+model CheckpointCompletion {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId     String
+  topic       Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  completedAt DateTime @default(now())
+
+  @@unique([userId, topicId])
+  @@index([userId])
+}

@@ -1,0 +1,161 @@
+@import '@fontsource-variable/jetbrains-mono';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Дизайн-токены как space-separated RGB-каналы (для utilities прозрачности).
+  Тёмная тема — по умолчанию. Светлая — тёплый инверс с тем же терракотовым
+  акцентом (в светлой акцент чуть темнее ради контраста AA).
+*/
+:root,
+[data-theme='dark'] {
+  --c-bg: 23 19 20; /* #171314 */
+  --c-surface: 32 27 26; /* #201B1A */
+  --c-surface-2: 36 30 28; /* #241E1C */
+  --c-border: 51 43 41; /* #332B29 */
+  --c-text: 245 244 239; /* #F5F4EF */
+  --c-muted: 166 158 151; /* #A69E97 */
+  --c-accent: 197 90 51; /* #C55A33 */
+  --c-accent-hover: 224 122 77; /* #E07A4D */
+  --c-accent-text: 224 122 77; /* #E07A4D — для инлайн-текста/ссылок (AA на тёмном) */
+  --c-on-accent: 255 247 242; /* #FFF7F2 — текст на терракоте */
+
+  --grid-line: 255 255 255;
+  --grid-alpha: 0.028;
+
+  /* Токены подсветки кода в мокапах (тёмная тема). */
+  --code-kw: 224 122 77;
+  --code-fn: 233 200 154;
+  --code-str: 167 179 125;
+  --code-num: 216 166 87;
+  --code-com: 138 130 122;
+  --code-punct: 166 158 151;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --c-bg: 243 238 230; /* #F3EEE6 */
+  --c-surface: 251 248 242; /* #FBF8F2 */
+  --c-surface-2: 255 255 255; /* #FFFFFF */
+  --c-border: 228 219 206; /* #E4DBCE */
+  --c-text: 42 36 34; /* #2A2422 */
+  --c-muted: 111 101 92; /* #6F655C */
+  --c-accent: 180 78 42; /* #B44E2A */
+  --c-accent-hover: 197 90 51; /* #C55A33 */
+  --c-accent-text: 168 70 31; /* #A8461F — темнее ради AA на светлом */
+  --c-on-accent: 255 247 242; /* #FFF7F2 */
+
+  --grid-line: 40 30 24;
+  --grid-alpha: 0.04;
+
+  /* Токены подсветки кода в мокапах (светлая тема). */
+  --code-kw: 180 78 42;
+  --code-fn: 122 90 46;
+  --code-str: 95 122 58;
+  --code-num: 154 106 31;
+  --code-com: 138 128 118;
+  --code-punct: 111 101 92;
+
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Скролл ведёт Lenis; для reduced-motion — нативный smooth как запас. */
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-mono text-text antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Единый видимый фокус для клавиатуры. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+    --tw-ring-offset-color: rgb(var(--c-bg));
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.28);
+    color: rgb(var(--c-text));
+  }
+
+  /* Тонкая кодерская сетка-фон под весь сайт. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+        rgb(var(--grid-line) / var(--grid-alpha)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 100%);
+  }
+}
+
+@layer components {
+  .tok-kw {
+    color: rgb(var(--code-kw));
+  }
+  .tok-fn {
+    color: rgb(var(--code-fn));
+  }
+  .tok-str {
+    color: rgb(var(--code-str));
+  }
+  .tok-num {
+    color: rgb(var(--code-num));
+  }
+  .tok-com {
+    color: rgb(var(--code-com));
+    font-style: italic;
+  }
+  .tok-punct {
+    color: rgb(var(--code-punct));
+  }
+}
+
+@layer utilities {
+  .content-px {
+    @apply px-5 sm:px-6 lg:px-8;
+  }
+  .content-wrap {
+    @apply mx-auto w-full max-w-content content-px;
+  }
+  /* Плавно тянущийся терракотовый ореол за героем/CTA. */
+  .accent-radial {
+    background: radial-gradient(
+      60% 60% at 50% 0%,
+      rgb(var(--c-accent) / 0.16) 0%,
+      transparent 70%
+    );
+  }
+}
+
+/* Уважаем prefers-reduced-motion: гасим крупные движения и переходы. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
