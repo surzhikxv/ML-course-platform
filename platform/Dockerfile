@@ -11,9 +11,11 @@ RUN apt-get update \
 # --- build ---
 FROM base AS build
 COPY package.json package-lock.json* ./
+# prisma-схема нужна до npm ci: postinstall прогоняет `prisma generate`.
+COPY prisma ./prisma
 RUN npm ci
 COPY . .
-RUN npx prisma generate && npm run build
+RUN npm run build
 
 # --- runner ---
 FROM base AS runner
