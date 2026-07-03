@@ -43,38 +43,6 @@ export function WindowFrame({
   )
 }
 
-/** IDE-мокап: своё self-attention из модуля 7 (свой трансформер). */
-export function IdeMock({ className }: { className?: string }) {
-  const lines: ReactNode[] = [
-    <><span className="tok-com"># self-attention — модуль 7, свой трансформер</span></>,
-    <><span className="tok-kw">import</span> torch</>,
-    <><span className="tok-kw">import</span> torch.nn.functional <span className="tok-kw">as</span> F</>,
-    <>&nbsp;</>,
-    <><span className="tok-kw">def</span> <span className="tok-fn">attention</span>(q, k, v, mask=<span className="tok-kw">None</span>):</>,
-    <>{'    '}d_k = q.<span className="tok-fn">size</span>(<span className="tok-num">-1</span>)</>,
-    <>{'    '}scores = q @ k.<span className="tok-fn">transpose</span>(<span className="tok-num">-2</span>, <span className="tok-num">-1</span>) / d_k ** <span className="tok-num">0.5</span></>,
-    <>{'    '}<span className="tok-kw">if</span> mask <span className="tok-kw">is not</span> <span className="tok-kw">None</span>:</>,
-    <>{'        '}scores = scores.<span className="tok-fn">masked_fill</span>(mask == <span className="tok-num">0</span>, <span className="tok-num">-1e9</span>)</>,
-    <>{'    '}weights = F.<span className="tok-fn">softmax</span>(scores, dim=<span className="tok-num">-1</span>)</>,
-    <>{'    '}<span className="tok-kw">return</span> weights @ v</>,
-  ]
-
-  return (
-    <WindowFrame label="attention.py" variant="ide" className={className}>
-      <pre className="overflow-hidden px-4 py-3.5 text-[12.5px] leading-[1.7]">
-        <code className="grid">
-          {lines.map((ln, i) => (
-            <span key={i} className="grid grid-cols-[1.6rem_1fr] gap-3">
-              <span className="select-none text-right text-muted/50">{i + 1}</span>
-              <span className="whitespace-pre text-text">{ln}</span>
-            </span>
-          ))}
-        </code>
-      </pre>
-    </WindowFrame>
-  )
-}
-
 /** Терминал: тесты → тренировка → сохранение чекпоинта. */
 export function TerminalMock({ className }: { className?: string }) {
   return (

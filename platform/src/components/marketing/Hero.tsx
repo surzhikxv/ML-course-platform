@@ -4,8 +4,7 @@ import { HERO, PROGRAM_URL } from './content'
 import { staggerContainer, wordReveal, fadeUp } from '@/lib/motion'
 import { Eyebrow, Button } from '@/components/ui'
 import { WavyUnderline } from '@/components/WavyUnderline'
-import { IdeMock } from '@/components/mockups'
-import { Parallax } from '@/components/Parallax'
+import { HeroGraph } from './HeroGraph'
 
 /** Одно слово в masked-reveal: маска overflow-hidden + выезжающий inner. */
 function Word({ children, accent }: { children: string; accent?: boolean }) {
@@ -106,7 +105,7 @@ export function Hero() {
           </motion.dl>
         </div>
 
-        {/* Правая колонка — IDE-мокап с параллаксом */}
+        {/* Правая колонка — залипательный 3D-граф (canvas 2D, реагирует на курсор) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -115,9 +114,7 @@ export function Hero() {
           className="relative"
         >
           <div className="accent-radial pointer-events-none absolute -inset-6 -z-10" />
-          <Parallax distance={30}>
-            <IdeMock className="rotate-[0.6deg]" />
-          </Parallax>
+          <HeroGraph />
         </motion.div>
       </div>
     </section>
