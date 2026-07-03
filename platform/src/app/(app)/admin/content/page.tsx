@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { requireAdmin } from '@/lib/auth-guards'
 import { prisma } from '@/lib/db'
 import { Eyebrow } from '@/components/ui'
-import { ReimportButton } from '@/components/ReimportButton'
+import { ReimportPanel } from './ReimportPanel'
 
 export default async function ContentPage() {
   await requireAdmin()
@@ -17,7 +17,7 @@ export default async function ContentPage() {
           <Eyebrow>АДМИНКА · КОНТЕНТ</Eyebrow>
           <h1 className="mt-2 text-2xl font-semibold">Модули и темы</h1>
         </div>
-        <ReimportButton />
+        <ReimportPanel />
       </div>
       <ul className="flex flex-col gap-4">
         {modules.map((m) => (

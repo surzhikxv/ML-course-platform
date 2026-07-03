@@ -13,9 +13,11 @@ export function AuthForm({ mode, action }: { mode: 'login' | 'register'; action:
     <main className="content-wrap flex min-h-dvh flex-col items-center justify-center py-16">
       <div className="w-full max-w-md rounded-card border border-border bg-surface p-8 shadow-card">
         <Eyebrow>{isRegister ? 'РЕГИСТРАЦИЯ' : 'ВХОД'}</Eyebrow>
-        <h1 className="relative mt-4 inline-block text-2xl font-semibold">
-          {isRegister ? 'Создать аккаунт' : 'С возвращением'}
-          <WavyUnderline />
+        <h1 className="mt-4 text-2xl font-semibold">
+          <span className="relative inline-block">
+            {isRegister ? 'Создать аккаунт' : 'С возвращением'}
+            <WavyUnderline />
+          </span>
         </h1>
         <form action={formAction} className="mt-8 flex flex-col gap-4">
           {isRegister && <Field label="Имя" name="name" type="text" autoComplete="name" />}

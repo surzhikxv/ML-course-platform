@@ -1,17 +1,20 @@
 'use client'
 import { MotionConfig } from 'motion/react'
+import type { Offer } from '@/lib/offer'
 import { LenisRoot } from '@/components/LenisRoot'
 import { Navbar } from './Navbar'
 import { Hero } from './Hero'
 import { Outcomes } from './Outcomes'
 import { Curriculum } from './Curriculum'
+import { Method } from './Method'
 import { Honest } from './Honest'
+import { Pricing } from './Pricing'
 import { Faq } from './Faq'
 import { FinalCta } from './FinalCta'
 import { Footer } from './Footer'
 
 /** Публичный лендинг (маркетинг) — на `/`. Тот же визуальный язык, что и кабинет. */
-export function MarketingShell() {
+export function MarketingShell({ offer }: { offer: Offer }) {
   return (
     <MotionConfig reducedMotion="user">
       <LenisRoot />
@@ -27,7 +30,9 @@ export function MarketingShell() {
           <Hero />
           <Outcomes />
           <Curriculum />
+          <Method />
           <Honest />
+          <Pricing offer={offer} />
           <Faq />
           <FinalCta />
         </main>

@@ -6,8 +6,6 @@ import { Reveal } from '@/components/Reveal'
 import { WavyUnderline } from '@/components/WavyUnderline'
 
 export function FinalCta() {
-  const programExternal = PROGRAM_URL.startsWith('http')
-
   return (
     <Section id="action" labelledBy="action-title" className="pb-28">
       <div className="content-wrap">
@@ -35,8 +33,8 @@ export function FinalCta() {
 
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button href="/register">{FINAL_CTA.primary}</Button>
-              <Button href={PROGRAM_URL} external={programExternal} variant="secondary">
-                {FINAL_CTA.secondary} <span aria-hidden className="text-accent-text">↗</span>
+              <Button href={PROGRAM_URL} variant="secondary">
+                {FINAL_CTA.secondary} <span aria-hidden className="text-accent-text">→</span>
               </Button>
             </div>
 

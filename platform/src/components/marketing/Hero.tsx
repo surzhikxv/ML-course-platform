@@ -2,7 +2,6 @@
 import { motion } from 'motion/react'
 import { HERO, PROGRAM_URL } from './content'
 import { staggerContainer, wordReveal, fadeUp } from '@/lib/motion'
-import { scrollToId } from '@/lib/hooks/useLenis'
 import { Eyebrow, Button } from '@/components/ui'
 import { WavyUnderline } from '@/components/WavyUnderline'
 import { IdeMock } from '@/components/mockups'
@@ -23,8 +22,6 @@ function Word({ children, accent }: { children: string; accent?: boolean }) {
 }
 
 export function Hero() {
-  const programExternal = PROGRAM_URL.startsWith('http')
-
   return (
     <section
       id="hero"
@@ -84,13 +81,10 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <Button href="/register">{HERO.primaryCta}</Button>
-            <Button type="button" variant="secondary" onClick={() => scrollToId('blocks')}>
-              Смотреть программу
-            </Button>
-            <Button href={PROGRAM_URL} external={programExternal} variant="secondary">
+            <Button href={PROGRAM_URL} variant="secondary">
               {HERO.secondaryCta}{' '}
               <span aria-hidden className="text-accent-text transition-transform group-hover:translate-x-0.5">
-                ↗
+                →
               </span>
             </Button>
           </motion.div>

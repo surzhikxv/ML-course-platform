@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { FOOTER } from './content'
 
 export function Footer() {
@@ -8,33 +9,25 @@ export function Footer() {
           <p className="text-sm text-text">
             <span className="text-accent-text">ml</span>-инженер с нуля
           </p>
-          <p className="mt-1 text-[13px] text-muted">{FOOTER.tagline}</p>
+          <p className="mt-1 text-[13px] text-muted">{FOOTER.updated}</p>
         </div>
 
         <nav aria-label="Ссылки в подвале" className="flex flex-wrap gap-x-5 gap-y-2">
-          {FOOTER.links.map((l) =>
-            l.external ? (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] text-muted transition-colors hover:text-accent-text"
-              >
-                {l.label}
-              </a>
-            ) : (
-              <a key={l.label} href={l.href} className="text-[13px] text-muted transition-colors hover:text-accent-text">
-                {l.label}
-              </a>
-            ),
-          )}
+          {FOOTER.links.map((l) => (
+            <Link
+              key={l.label}
+              href={l.href}
+              className="text-[13px] text-muted transition-colors hover:text-accent-text"
+            >
+              {l.label}
+            </Link>
+          ))}
         </nav>
       </div>
 
       <div className="border-t border-border/60">
         <div className="content-wrap py-5">
-          <p className="text-[12px] text-muted/80">{FOOTER.built}</p>
+          <p className="text-[12px] text-muted/80">{FOOTER.copyright}</p>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 'use server'
 import bcrypt from 'bcryptjs'
+import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/db'
 import { registerSchema } from '@/lib/validators'
 import { signIn } from '@/lib/auth'
@@ -18,7 +19,14 @@ export async function registerAction(_prev: RegisterState, formData: FormData): 
   const exists = await prisma.user.findUnique({ where: { email } })
   if (exists) return { error: 'Пользователь с таким email уже есть' }
   const passwordHash = await bcrypt.hash(password, 10)
-  await prisma.user.create({ data: { name, email, passwordHash, role: 'STUDENT' } })
+  try {
+    await prisma.user.create({ data: { name, email, passwordHash, role: 'STUDENT' } })
+  } catch (e) {
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
+      return { error: 'Пользователь с таким email уже есть' }
+    }
+    throw e
+  }
   await signIn('credentials', { email, password, redirectTo: '/dashboard' })
   return {}
 }

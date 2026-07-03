@@ -15,6 +15,11 @@ COPY package.json package-lock.json* ./
 COPY prisma ./prisma
 RUN npm ci
 COPY . .
+# course.md попадает в build-контекст только на VPS: rsync кладёт ../course.md
+# в корень контекста (/opt/mlplatform). Для чистого `docker build` из platform/
+# файла нет — создаём заглушку, чтобы слой `COPY /app/course.md` в runner не падал.
+# На VPS файл уже присутствует, поэтому команда — no-op (условие ложно).
+RUN test -f course.md || printf '# course.md отсутствовал в build-контексте (заглушка сборки)\n' > course.md
 RUN npm run build
 
 # --- runner ---

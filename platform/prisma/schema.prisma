@@ -12,6 +12,13 @@ enum Role {
   ADMIN
 }
 
+enum ApplicationStatus {
+  NEW
+  CONTACTED
+  PAID
+  DECLINED
+}
+
 model User {
   id           String                 @id @default(cuid())
   email        String                 @unique
@@ -66,4 +73,78 @@ model CheckpointCompletion {
 
   @@unique([userId, topicId])
   @@index([userId])
+}
+
+// --- Продающий кейс: тарифы, скидки, потоки, заявки ---
+
+/** Тариф. id — стабильный ('self' | 'guided'), задаётся вручную. */
+model Tier {
+  id       String   @id
+  title    String
+  priceRub Int
+  features String[] @default([])
+  sort     Int      @default(0)
+  active   Boolean  @default(true)
+}
+
+/** Кампания скидки. Эффективна, если active && now < endsAt && (startsAt == null || now >= startsAt). */
+model DiscountCampaign {
+  id           String        @id @default(cuid())
+  name         String
+  percentOff   Int
+  startsAt     DateTime?
+  endsAt       DateTime
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  applications Application[]
+
+  @@index([active, endsAt])
+}
+
+/** Промокод. code хранится в UPPERCASE. */
+model PromoCode {
+  id           String        @id @default(cuid())
+  code         String        @unique
+  percentOff   Int
+  maxUses      Int?
+  usedCount    Int           @default(0)
+  expiresAt    DateTime?
+  active       Boolean       @default(true)
+  note         String?
+  createdAt    DateTime      @default(now())
+  applications Application[]
+}
+
+/** Поток набора. Активным считается один. */
+model Cohort {
+  id           String        @id @default(cuid())
+  title        String
+  startsAt     DateTime
+  seatsTotal   Int
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  applications Application[]
+}
+
+/** Заявка на тариф guided. Резервирует место, если статус NEW/CONTACTED/PAID. */
+model Application {
+  id            String            @id @default(cuid())
+  name          String
+  contact       String
+  comment       String?
+  status        ApplicationStatus @default(NEW)
+  promoCodeId   String?
+  promoCode     PromoCode?        @relation(fields: [promoCodeId], references: [id])
+  campaignId    String?
+  campaign      DiscountCampaign? @relation(fields: [campaignId], references: [id])
+  cohortId      String?
+  cohort        Cohort?           @relation(fields: [cohortId], references: [id])
+  priceAtSubmit Int
+  adminNote     String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([cohortId, status])
 }

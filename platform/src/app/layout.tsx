@@ -3,9 +3,9 @@ import '@/styles/globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 
 export const metadata: Metadata = {
-  title: 'ML-инженер с нуля — платформа курса',
+  title: 'ML-инженер с нуля за 72 недели — программа и сопровождение',
   description:
-    'Платформа самообучения по курсу «ML-инженер с нуля»: 12 модулей, 72 недели, серверный прогресс по чекпоинтам.',
+    'Для человека с сильной школьной математикой, нулевым опытом в коде и 15–20 часами в неделю. За ~17 месяцев — до уровня junior ML/AI-инженера в зарубежной компании.',
 }
 
 const noFlash = `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()`
