@@ -14,14 +14,19 @@ import { usePrefersReducedMotion } from '@/lib/hooks/usePrefersReducedMotion'
  * Геометрия в пиксель-пространстве: viewBox совпадает с боксом 1:1, поэтому 1 юнит = 1px.
  * Всё масштабируется от высоты контейнера (0.4em):
  *   - период     = высота × 4.4   (постоянный шаг ≈ 1.76em по всей ширине)
- *   - амплитуда  = высота × 0.28  (мелкая, аккуратная волна)
+ *   - амплитуда  = высота × 0.21  (мелкая, аккуратная волна)
  *   - толщина    = высота × 0.12  (зависит от кегля, но НЕ от ширины слова)
  * Число полупериодов округляется до целого → волна начинается и заканчивается ровно
  * на средней линии, без обрезков. Концы — round caps. Draw-in: pathLength 0→1 во вьюпорте.
+ *
+ * Позиция по вертикали: -bottom-[0.35em] опускает волну ПОД выносные элементы букв
+ * (замеренный десцендер «у» в JetBrains Mono ≈0.18em ниже базовой линии), сохраняя
+ * зазор ≥0.06em между низом выносного и ВЕРХОМ ОБВОДКИ гребня (учтён half-stroke).
+ * Гребень пути = mid−amp; mid = низ строки + 0.35em − 0.5·H.
  */
 
 const PERIOD_FACTOR = 4.4
-const AMPLITUDE_FACTOR = 0.28
+const AMPLITUDE_FACTOR = 0.21
 const STROKE_FACTOR = 0.12
 const STROKE_MIN = 1.4
 const STROKE_MAX = 3.4
@@ -96,7 +101,7 @@ export function WavyUnderline({
       fill="none"
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.4em] w-full overflow-visible text-accent',
+        'pointer-events-none absolute -bottom-[0.35em] left-0 h-[0.4em] w-full overflow-visible text-accent',
         className,
       )}
     >
